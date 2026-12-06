@@ -121,7 +121,7 @@
         {
           "shootInterval": 1
         }
-        
+
       ]
     },
     {
@@ -146,6 +146,78 @@
       "price": 15,
       "iconFrame": 2,
       "behavior": "area_attack"
+    }
+  ],
+  "relics": [
+    {
+      "id": "LifeApple",
+      "name": "Живое яблоко",
+      "price": 30,
+      "effect": "max_hp",
+      "value": 20
+    },
+    {
+      "id": "LuckyDice",
+      "name": "Счастливая кость",
+      "price": 40,
+      "effect": "luck",
+      "value": 10
+    },
+    {
+      "id": "FishTotem",
+      "name": "Рыбий тотем",
+      "price": 35,
+      "effect": "coins",
+      "value": 15
+    },
+    {
+      "id": "NatureHeart",
+      "name": "Сердце природы",
+      "price": 50,
+      "effect": "heal",
+      "value": 30
+    },
+    {
+      "id": "ForbiddenBook",
+      "name": "Запретная книга",
+      "price": 60,
+      "effect": "damage",
+      "value": 15
+    },
+    {
+      "id": "BeastJaw",
+      "name": "Челюсть зверя",
+      "price": 45,
+      "effect": "damage",
+      "value": 10
+    },
+    {
+      "id": "PhoenixWing",
+      "name": "Крыло феникса",
+      "price": 70,
+      "effect": "revive",
+      "value": 1
+    },
+    {
+      "id": "ThornOrb",
+      "name": "Шипастая сфера",
+      "price": 55,
+      "effect": "defense",
+      "value": 10
+    },
+    {
+      "id": "EnergyCapsule",
+      "name": "Энергокапсула",
+      "price": 40,
+      "effect": "attack_speed",
+      "value": 10
+    },
+    {
+      "id": "SteelFeather",
+      "name": "Стальное перо",
+      "price": 50,
+      "effect": "move_speed",
+      "value": 15
     }
   ]
 }

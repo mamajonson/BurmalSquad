@@ -1,0 +1,52 @@
+{
+	"name": "WinMenu",
+	"plugin-id": "Sprite",
+	"sid": 286836073061577,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 1298,
+						"height": 818,
+						"originX": 0.4930662557781202,
+						"originY": 0.4889975550122249,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4169082,
+						"collisionPoly": {
+							"points": [
+								0.006933744221879815,
+								0.011002444987775062,
+								0.9930662557781201,
+								0.011002444987775062,
+								0.9930662557781201,
+								0.988997555012225,
+								0.006933744221879815,
+								0.988997555012225
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 325713186890230,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

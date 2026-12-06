@@ -1,0 +1,10 @@
+{
+	"name": "StatisticText",
+	"plugin-id": "Text",
+	"sid": 441985599584737,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

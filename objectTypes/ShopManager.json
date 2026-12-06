@@ -11,6 +11,20 @@
 			"desc": "",
 			"show": true,
 			"sid": 999088162335328
+		},
+		{
+			"name": "RelicLeftIndex",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 543337435051821
+		},
+		{
+			"name": "RelicRightIndex",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 696704701640357
 		}
 	],
 	"behaviorTypes": [],

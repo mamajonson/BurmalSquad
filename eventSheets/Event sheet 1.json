@@ -42,6 +42,16 @@
 			"sid": 804768505547415
 		},
 		{
+			"eventType": "variable",
+			"name": "GameTimer",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 808534179757589
+		},
+		{
 			"eventType": "block",
 			"conditions": [
 				{
@@ -162,8 +172,24 @@
 				},
 				{
 					"id": "set-visible",
-					"objectClass": "Sprite2",
+					"objectClass": "SputnikApple",
 					"sid": 723141281942901,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "WinMenu",
+					"sid": 223859805619537,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "LossMenu",
+					"sid": 722060816762950,
 					"parameters": {
 						"visibility": "invisible"
 					}
@@ -273,7 +299,7 @@
 			"actions": [
 				{
 					"id": "set-visible",
-					"objectClass": "Sprite2",
+					"objectClass": "SputnikApple",
 					"sid": 948674523794796,
 					"parameters": {
 						"visibility": "visible"
@@ -367,18 +393,18 @@
 				},
 				{
 					"id": "set-x",
-					"objectClass": "Sprite2",
+					"objectClass": "SputnikApple",
 					"sid": 324203318845033,
 					"parameters": {
-						"x": "lerp(Sprite2.X, Player.X - 50, 0.09)"
+						"x": "lerp(SputnikApple.X, Player.X - 50, 0.09)"
 					}
 				},
 				{
 					"id": "set-y",
-					"objectClass": "Sprite2",
+					"objectClass": "SputnikApple",
 					"sid": 587786317294950,
 					"parameters": {
-						"y": "lerp(Sprite2.Y, Player.Y - 50, 1.7)"
+						"y": "lerp(SputnikApple.Y, Player.Y - 50, 1.7)"
 					}
 				}
 			],
@@ -587,16 +613,6 @@
 					}
 				},
 				{
-					"id": "compare-two-values",
-					"objectClass": "System",
-					"sid": 697471492709798,
-					"parameters": {
-						"first-value": "Enemy1.Targeted",
-						"comparison": 0,
-						"second-value": "0"
-					}
-				},
-				{
 					"id": "is-visible",
 					"objectClass": "SputnikZhuzhik",
 					"sid": 443426130985823
@@ -789,15 +805,6 @@
 					}
 				},
 				{
-					"id": "set-eventvar-value",
-					"objectClass": "System",
-					"sid": 302502619299211,
-					"parameters": {
-						"variable": "GlobalCoins",
-						"value": "0"
-					}
-				},
-				{
 					"id": "set-visible",
 					"objectClass": "ResultBg",
 					"sid": 835966186269027,
@@ -815,9 +822,26 @@
 					}
 				},
 				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 589358565613833,
+					"parameters": {
+						"variable": "GlobalCoins",
+						"value": "0"
+					}
+				},
+				{
 					"id": "clear",
 					"objectClass": "RunData",
 					"sid": 649336833019640
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "LossMenu",
+					"sid": 134990421465912,
+					"parameters": {
+						"visibility": "visible"
+					}
 				}
 			],
 			"sid": 205400284107853
@@ -1052,20 +1076,23 @@
 							"type": "script",
 							"language": "javascript",
 							"script": [
+								"",
 								"const runData = runtime.objects.RunData.getFirstInstance();",
 								"const shopManager = runtime.objects.ShopManager.getFirstInstance();",
+								"const gameDataInstance = runtime.objects.GameData.getFirstInstance();",
 								"",
-								"// Ключи в RunData, соответствующие индексам спутников",
+								"const data = runData.getDataMap();",
+								"",
+								"// ==========================================",
+								"// 1. ВЫБОР СЛУЧАЙНОГО СПУТНИКА",
+								"// ==========================================",
+								"",
 								"const companionKeys = [",
 								"    \"zhuzhik\",",
 								"    \"zaika\",",
 								"    \"tomato\"",
 								"];",
 								"",
-								"// Получаем хранилище Dictionary",
-								"const data = runData.getDataMap();",
-								"",
-								"// Формируем список доступных индексов",
 								"const availableIndexes = [];",
 								"",
 								"for (let i = 0; i < companionKeys.length; i++) {",
@@ -1076,29 +1103,127 @@
 								"    }",
 								"}",
 								"",
-								"// Если свободных спутников нет",
 								"if (availableIndexes.length === 0) {",
 								"    shopManager.instVars.CompanionIndex = -1;",
-								"    console.log(\"No available companions\");",
 								"} else {",
-								"    // Выбираем случайный доступный индекс",
 								"    const randomPosition = Math.floor(",
 								"        Math.random() * availableIndexes.length",
 								"    );",
 								"",
-								"    const selectedIndex = availableIndexes[randomPosition];",
+								"    shopManager.instVars.CompanionIndex =",
+								"        availableIndexes[randomPosition];",
+								"}",
 								"",
-								"    // Записываем результат в ShopManager",
-								"    shopManager.instVars.CompanionIndex = selectedIndex;",
+								"// ==========================================",
+								"// 2. ПОЛУЧЕНИЕ ДАННЫХ РЕЛИКВИЙ",
+								"// ==========================================",
 								"",
-								"    console.log(\"Selected companion:\", selectedIndex);",
-								"}"
+								"const gameData = gameDataInstance.getJsonDataCopy();",
+								"const relicData = gameData.relics;",
+								"",
+								"if (!Array.isArray(relicData) || relicData.length < 2) {",
+								"    console.error(\"Ошибка: данные реликвий отсутствуют!\");",
+								"} else {",
+								"",
+								"    // ==========================================",
+								"    // 3. ПОИСК СЛОТОВ И КНОПОК",
+								"    // ==========================================",
+								"",
+								"    const relicSlots = runtime.objects.RelicSlot",
+								"        .getAllInstances()",
+								"        .sort((a, b) => a.x - b.x);",
+								"",
+								"    const relicButtons = runtime.objects.RelicBuyButton",
+								"        .getAllInstances()",
+								"        .sort((a, b) => a.x - b.x);",
+								"",
+								"    if (relicSlots.length < 2 || relicButtons.length < 2) {",
+								"        console.error(\"Не найдены два слота или две кнопки реликвий!\");",
+								"    } else {",
+								"",
+								"        // ==========================================",
+								"        // 4. ВЫБОР ДВУХ РАЗНЫХ РЕЛИКВИЙ",
+								"        // ==========================================",
+								"",
+								"        const relicIndexes = [];",
+								"",
+								"        for (let i = 0; i < relicData.length; i++) {",
+								"            relicIndexes.push(i);",
+								"        }",
+								"",
+								"        for (let i = relicIndexes.length - 1; i > 0; i--) {",
+								"            const j = Math.floor(Math.random() * (i + 1));",
+								"",
+								"            const temp = relicIndexes[i];",
+								"            relicIndexes[i] = relicIndexes[j];",
+								"            relicIndexes[j] = temp;",
+								"        }",
+								"",
+								"        const leftIndex = relicIndexes[0];",
+								"        const rightIndex = relicIndexes[1];",
+								"",
+								"        shopManager.instVars.RelicLeftIndex = leftIndex;",
+								"        shopManager.instVars.RelicRightIndex = rightIndex;",
+								"",
+								"        // ==========================================",
+								"        // 5. УСТАНОВКА ИЗОБРАЖЕНИЙ",
+								"        // ==========================================",
+								"",
+								"        relicSlots[0].animationFrame = leftIndex;",
+								"        relicSlots[1].animationFrame = rightIndex;",
+								"",
+								"        // ==========================================",
+								"        // 6. ПРИВЯЗКА ID И ЦЕН",
+								"        // ==========================================",
+								"",
+								"        const leftRelic = relicData[leftIndex];",
+								"        const rightRelic = relicData[rightIndex];",
+								"",
+								"        relicButtons[0].instVars.itemId = leftRelic.id;",
+								"        relicButtons[0].instVars.price = leftRelic.price;",
+								"",
+								"        relicButtons[1].instVars.itemId = rightRelic.id;",
+								"        relicButtons[1].instVars.price = rightRelic.price;",
+								"",
+								"        // ==========================================",
+								"        // 7. ОБНОВЛЕНИЕ ЦЕН",
+								"        // ==========================================",
+								"",
+								"        const leftPriceText = runtime.objects.LeftPrice",
+								"            .getAllInstances()",
+								"            .find(instance => instance.x < 900);",
+								"",
+								"        const rightPriceText = runtime.objects.RightPrice",
+								"            .getFirstInstance();",
+								"",
+								"        if (leftPriceText) {",
+								"            leftPriceText.text = String(leftRelic.price);",
+								"        } else {",
+								"            console.error(\"Не найден текст цены левой реликвии!\");",
+								"        }",
+								"",
+								"        if (rightPriceText) {",
+								"            rightPriceText.text = String(rightRelic.price);",
+								"        } else {",
+								"            console.error(\"Не найден текст цены правой реликвии!\");",
+								"        }",
+								"    }",
+								"}",
+								""
 							]
 						},
 						{
 							"id": "set-animation-frame",
 							"objectClass": "BuyButton",
 							"sid": 276910698623559,
+							"parameters": {
+								"frame-number": "0"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "RelicBuyButton",
+							"sid": 332905654260420,
 							"parameters": {
 								"frame-number": "0"
 							}
@@ -1146,7 +1271,7 @@
 						},
 						{
 							"id": "set-text",
-							"objectClass": "Price",
+							"objectClass": "SputnikPrice",
 							"sid": 707945213477505,
 							"parameters": {
 								"text": "BuyButton.price"
@@ -1181,10 +1306,34 @@
 					"actions": [
 						{
 							"id": "set-visible",
-							"objectClass": "ToMenuButton",
-							"sid": 495270730372922,
+							"objectClass": "WinMenu",
+							"sid": 739737708726355,
 							"parameters": {
 								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "KillsCount",
+							"sid": 549393494930684,
+							"parameters": {
+								"text": "\"убито: \" & Player.KilledEnemies"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "GameTime",
+							"sid": 465690948192311,
+							"parameters": {
+								"text": "\"время: \" & round(GameTimer) & \" сек.\""
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "StatisticCoins",
+							"sid": 452430061517277,
+							"parameters": {
+								"text": "\"заработано: \" & GlobalCoins"
 							}
 						},
 						{
@@ -1274,7 +1423,7 @@
 				},
 				{
 					"id": "set-text",
-					"objectClass": "Price",
+					"objectClass": "SputnikPrice",
 					"sid": 245098754093052,
 					"parameters": {
 						"text": "\"Куплено\""
@@ -1298,16 +1447,146 @@
 				{
 					"id": "on-object-clicked",
 					"objectClass": "Мышь",
-					"sid": 569984880376788,
+					"sid": 479846415535111,
 					"parameters": {
 						"mouse-button": "left",
 						"click-type": "clicked",
-						"object-clicked": "ToMenuButton"
+						"object-clicked": "RelicBuyButton"
+					}
+				},
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 177014487553234,
+					"parameters": {
+						"first-value": "GlobalCoins",
+						"comparison": 5,
+						"second-value": "RelicBuyButton.price"
+					}
+				},
+				{
+					"id": "compare-animation-frame",
+					"objectClass": "RelicBuyButton",
+					"sid": 924748419128764,
+					"parameters": {
+						"comparison": 0,
+						"number": "0"
 					}
 				},
 				{
 					"id": "is-visible",
-					"objectClass": "ToMenuButton",
+					"objectClass": "RelicBuyButton",
+					"sid": 211941472127580
+				}
+			],
+			"actions": [
+				{
+					"id": "subtract-from-eventvar",
+					"objectClass": "System",
+					"sid": 446257527587427,
+					"parameters": {
+						"variable": "GlobalCoins",
+						"value": "RelicBuyButton.price"
+					}
+				},
+				{
+					"id": "set-key",
+					"objectClass": "RunData",
+					"sid": 314031896803976,
+					"parameters": {
+						"key": "RelicBuyButton.itemId",
+						"value": "1"
+					}
+				}
+			],
+			"sid": 716855310048342,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 707303658485669,
+							"parameters": {
+								"first-value": "RelicBuyButton.X",
+								"comparison": 2,
+								"second-value": "880"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "LeftPrice",
+							"sid": 182116891882590,
+							"parameters": {
+								"text": "\"Куплено\""
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "RelicBuyButton",
+							"sid": 315327491430863,
+							"parameters": {
+								"frame-number": "1"
+							}
+						}
+					],
+					"sid": 868004906973153
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 307315656659631,
+							"parameters": {
+								"first-value": "RelicBuyButton.X",
+								"comparison": 4,
+								"second-value": "880"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "RightPrice",
+							"sid": 407162386209325,
+							"parameters": {
+								"text": "\"Куплено\""
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "RelicBuyButton",
+							"sid": 339355004959840,
+							"parameters": {
+								"frame-number": "1"
+							}
+						}
+					],
+					"sid": 642625680060889
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Мышь",
+					"sid": 569984880376788,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "ToMenuButton1"
+					}
+				},
+				{
+					"id": "is-visible",
+					"objectClass": "ToMenuButton1",
 					"sid": 538288650541606
 				}
 			],
@@ -1330,6 +1609,84 @@
 				}
 			],
 			"sid": 798164007012699
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Мышь",
+					"sid": 811811925172518,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "ToMenuButton2"
+					}
+				},
+				{
+					"id": "is-visible",
+					"objectClass": "ToMenuButton2",
+					"sid": 787414319019022
+				}
+			],
+			"actions": [
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 989706215863564,
+					"parameters": {
+						"layout": "Main Menu"
+					}
+				},
+				{
+					"id": "set-time-scale",
+					"objectClass": "System",
+					"sid": 984384950023402,
+					"parameters": {
+						"time-scale": "1.0"
+					}
+				}
+			],
+			"sid": 428121201188434
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Мышь",
+					"sid": 508847244540570,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "ToMenuButton3"
+					}
+				},
+				{
+					"id": "is-visible",
+					"objectClass": "ToMenuButton3",
+					"sid": 521406244842254
+				}
+			],
+			"actions": [
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 998031927054274,
+					"parameters": {
+						"layout": "Main Menu"
+					}
+				},
+				{
+					"id": "set-time-scale",
+					"objectClass": "System",
+					"sid": 326553479980898,
+					"parameters": {
+						"time-scale": "1.0"
+					}
+				}
+			],
+			"sid": 217932352699519
 		},
 		{
 			"eventType": "block",
@@ -1416,6 +1773,15 @@
 					"sid": 595491302468963,
 					"parameters": {
 						"variable": "WaveTimer",
+						"value": "dt"
+					}
+				},
+				{
+					"id": "add-to-eventvar",
+					"objectClass": "System",
+					"sid": 487477487007498,
+					"parameters": {
+						"variable": "GameTimer",
 						"value": "dt"
 					}
 				}

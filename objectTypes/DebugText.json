@@ -1,0 +1,10 @@
+{
+	"name": "DebugText",
+	"plugin-id": "Text",
+	"sid": 538004051764622,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}
