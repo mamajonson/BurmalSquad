@@ -272,6 +272,24 @@
 					}
 				},
 				{
+					"id": "add-key",
+					"objectClass": "RunData",
+					"sid": 635630454549510,
+					"parameters": {
+						"key": "\"witch\"",
+						"value": "0"
+					}
+				},
+				{
+					"id": "add-key",
+					"objectClass": "RunData",
+					"sid": 709947832021390,
+					"parameters": {
+						"key": "\"ship\"",
+						"value": "0"
+					}
+				},
+				{
 					"id": "set-eventvar-value",
 					"objectClass": "System",
 					"sid": 777162742366721,

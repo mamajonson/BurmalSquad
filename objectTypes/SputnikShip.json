@@ -1,0 +1,62 @@
+{
+	"name": "SputnikShip",
+	"plugin-id": "Sprite",
+	"sid": 554345590767967,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 115,
+						"height": 131,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5703752,
+						"collisionPoly": {
+							"points": [
+								0.7217391304347827,
+								0.007633587786259542,
+								0.9652173913043478,
+								0.12213740458015267,
+								0.991304347826087,
+								0.44274809160305345,
+								0.8782608695652174,
+								0.9541984732824428,
+								0.7913043478260869,
+								0.9770992366412213,
+								0.008695652173913044,
+								0.9694656488549618,
+								0.02608695652173913,
+								0.26717557251908397,
+								0.20869565217391303,
+								0.09923664122137404,
+								0.4782608695652174,
+								0.030534351145038167
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 681291683203612,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

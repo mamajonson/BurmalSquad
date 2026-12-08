@@ -180,6 +180,22 @@
 				},
 				{
 					"id": "set-visible",
+					"objectClass": "SputnikWitch",
+					"sid": 291098620327523,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "SputnikShip",
+					"sid": 448518192496732,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
 					"objectClass": "WinMenu",
 					"sid": 223859805619537,
 					"parameters": {
@@ -203,110 +219,36 @@
 				{
 					"id": "on-start-of-layout",
 					"objectClass": "System",
-					"sid": 860597761536094
-				},
-				{
-					"id": "compare-two-values",
-					"objectClass": "System",
-					"sid": 416306820340975,
-					"parameters": {
-						"first-value": "RunData.Get(\"zhuzhik\")",
-						"comparison": 5,
-						"second-value": "1"
-					}
+					"sid": 188183384573286
 				}
 			],
 			"actions": [
 				{
-					"id": "set-visible",
-					"objectClass": "SputnikZhuzhik",
-					"sid": 239237645483719,
-					"parameters": {
-						"visibility": "visible"
-					}
-				},
-				{
-					"id": "set-animation",
-					"objectClass": "SputnikZhuzhik",
-					"sid": 428145996698338,
-					"parameters": {
-						"animation": "\"\" & RunData.Get(\"zhuzhik\") & \"\"",
-						"from": "beginning"
-					}
+					"type": "script",
+					"language": "javascript",
+					"script": [
+						"const dict = runtime.objects.RunData.getFirstInstance().getDataMap();",
+						"",
+						"const companions = [",
+						"    [\"zhuzhik\", \"SputnikZhuzhik\"],",
+						"    [\"zaika\", \"SputnikBunny\"],",
+						"    [\"apple\", \"SputnikApple\"],",
+						"    [\"witch\", \"SputnikWitch\"],",
+						"    [\"ship\", \"SputnikShip\"]",
+						"];",
+						"",
+						"for (const [key, name] of companions) {",
+						"    const value = Number(dict.get(key) || 0);",
+						"    const instances = runtime.objects[name].getAllInstances();",
+						"",
+						"    for (const sprite of instances) {",
+						"        sprite.isVisible = value >= 1;",
+						"    }",
+						"}"
+					]
 				}
 			],
-			"sid": 282341540265460
-		},
-		{
-			"eventType": "block",
-			"conditions": [
-				{
-					"id": "on-start-of-layout",
-					"objectClass": "System",
-					"sid": 296583755356778
-				},
-				{
-					"id": "compare-two-values",
-					"objectClass": "System",
-					"sid": 573945085785360,
-					"parameters": {
-						"first-value": "RunData.Get(\"zaika\")",
-						"comparison": 5,
-						"second-value": "1"
-					}
-				}
-			],
-			"actions": [
-				{
-					"id": "set-visible",
-					"objectClass": "SputnikBunny",
-					"sid": 182645460146799,
-					"parameters": {
-						"visibility": "visible"
-					}
-				},
-				{
-					"id": "set-animation",
-					"objectClass": "SputnikBunny",
-					"sid": 408759682845974,
-					"parameters": {
-						"animation": "\"\" & RunData.Get(\"zaika\") & \"\"",
-						"from": "beginning"
-					}
-				}
-			],
-			"sid": 621760988027593
-		},
-		{
-			"eventType": "block",
-			"conditions": [
-				{
-					"id": "on-start-of-layout",
-					"objectClass": "System",
-					"sid": 847574889428461
-				},
-				{
-					"id": "compare-two-values",
-					"objectClass": "System",
-					"sid": 251087652474969,
-					"parameters": {
-						"first-value": "RunData.Get(\"tomato\")",
-						"comparison": 0,
-						"second-value": "1"
-					}
-				}
-			],
-			"actions": [
-				{
-					"id": "set-visible",
-					"objectClass": "SputnikApple",
-					"sid": 948674523794796,
-					"parameters": {
-						"visibility": "visible"
-					}
-				}
-			],
-			"sid": 467060139995719
+			"sid": 710921622850919
 		},
 		{
 			"eventType": "block",
@@ -405,6 +347,38 @@
 					"sid": 587786317294950,
 					"parameters": {
 						"y": "lerp(SputnikApple.Y, Player.Y - 50, 1.7)"
+					}
+				},
+				{
+					"id": "set-x",
+					"objectClass": "SputnikWitch",
+					"sid": 954605573658269,
+					"parameters": {
+						"x": "lerp(SputnikWitch.X, Player.X + 80, 0.15)"
+					}
+				},
+				{
+					"id": "set-y",
+					"objectClass": "SputnikWitch",
+					"sid": 504823014474771,
+					"parameters": {
+						"y": "lerp(SputnikWitch.Y, Player.Y + 80, 0.15)"
+					}
+				},
+				{
+					"id": "set-x",
+					"objectClass": "SputnikShip",
+					"sid": 396613900024186,
+					"parameters": {
+						"x": "lerp(SputnikShip.X, Player.X - 80, 0.15)"
+					}
+				},
+				{
+					"id": "set-y",
+					"objectClass": "SputnikShip",
+					"sid": 998650145850857,
+					"parameters": {
+						"y": "lerp(SputnikWitch.Y, Player.Y - 80, 0.15)"
 					}
 				}
 			],
@@ -1090,7 +1064,9 @@
 								"const companionKeys = [",
 								"    \"zhuzhik\",",
 								"    \"zaika\",",
-								"    \"tomato\"",
+								"    \"apple\",",
+								"    \"witch\",",
+								"    \"ship\"",
 								"];",
 								"",
 								"const availableIndexes = [];",
@@ -1432,10 +1408,10 @@
 				{
 					"id": "set-key",
 					"objectClass": "RunData",
-					"sid": 766399261301321,
+					"sid": 508595712435927,
 					"parameters": {
 						"key": "BuyButton.itemId",
-						"value": "1"
+						"value": "RunData.Get(BuyButton.itemId) + 1"
 					}
 				}
 			],

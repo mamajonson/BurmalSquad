@@ -17,7 +17,7 @@
     },
     {
       "id": 2,
-      "duration": 20,
+      "duration": 3,
       "shotInterval": 0.9,
       "spawnInterval": 1,
       "enemy2Chance": 20,
@@ -141,10 +141,24 @@
       ]
     },
     {
-      "id": "tomato",
+      "id": "apple",
       "name": "Томат",
       "price": 15,
       "iconFrame": 2,
+      "behavior": "area_attack"
+    },
+    {
+      "id": "witch",
+      "name": "Ведьма",
+      "price": 12,
+      "iconFrame": 3,
+      "behavior": "area_attack"
+    },
+    {
+      "id": "ship",
+      "name": "Шипастик",
+      "price": 12,
+      "iconFrame": 4,
       "behavior": "area_attack"
     }
   ],

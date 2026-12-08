@@ -179,10 +179,10 @@
 					"world": {
 						"x": -1000000000,
 						"y": 1192,
-						"width": 40.1685393258427,
-						"height": 57.12890625,
-						"originX": 0.5289473684210526,
-						"originY": 0.4036144578313253,
+						"width": 37.64044943820225,
+						"height": 57.71484375,
+						"originX": 0.5420856245090337,
+						"originY": 0.40459299125435755,
 						"color": [
 							1,
 							1,
@@ -1187,10 +1187,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": -398,
-						"y": 10.912064120173454,
-						"width": 35.699999999999996,
-						"height": 47.949999999999996,
+						"x": -396.79167236142104,
+						"y": 9.289114252670363,
+						"width": 38.11665527715788,
+						"height": 51.19589973500618,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1259,6 +1259,74 @@
 						"y": 10.991816072434759,
 						"width": 35.349999999999994,
 						"height": 43.4,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "SputnikShip",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 85,
+					"sid": 868590001447557,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": -502.86833400426406,
+						"y": 13.393532618547674,
+						"width": 38.7975727141283,
+						"height": 44.19549587435485,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "SputnikWitch",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 83,
+					"sid": 220120596210690,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": -452.3975576005059,
+						"y": 10.213785439249794,
+						"width": 38.51131435458555,
+						"height": 49.57799565131727,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
