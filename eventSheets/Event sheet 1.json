@@ -1908,6 +1908,115 @@
 				}
 			],
 			"sid": 374815832935208
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 163315144916837,
+					"parameters": {
+						"interval-seconds": "2"
+					}
+				},
+				{
+					"id": "is-visible",
+					"objectClass": "SputnikShip",
+					"sid": 577383965785922
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 424612340084946,
+					"parameters": {
+						"object-to-create": "sputnikBullet",
+						"layer": "0",
+						"x": "SputnikShip.X",
+						"y": "SputnikShip.Y",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "sputnikBullet",
+					"sid": 441087426346262,
+					"parameters": {
+						"frame-number": "1"
+					}
+				},
+				{
+					"id": "set-angle",
+					"objectClass": "sputnikBullet",
+					"sid": 623830327846711,
+					"parameters": {
+						"angle": "90"
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 688818435644716,
+					"parameters": {
+						"object-to-create": "sputnikBullet",
+						"layer": "0",
+						"x": "SputnikShip.X",
+						"y": "SputnikShip.Y",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "sputnikBullet",
+					"sid": 171929958115345,
+					"parameters": {
+						"frame-number": "1"
+					}
+				},
+				{
+					"id": "set-angle",
+					"objectClass": "sputnikBullet",
+					"sid": 374731996375336,
+					"parameters": {
+						"angle": "0"
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 369108223375396,
+					"parameters": {
+						"object-to-create": "sputnikBullet",
+						"layer": "0",
+						"x": "SputnikShip.X",
+						"y": "SputnikShip.Y",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "sputnikBullet",
+					"sid": 403477229397076,
+					"disabled": true,
+					"parameters": {
+						"frame-number": "1"
+					}
+				},
+				{
+					"id": "set-angle",
+					"objectClass": "sputnikBullet",
+					"sid": 849208214688701,
+					"parameters": {
+						"angle": "180"
+					}
+				}
+			],
+			"sid": 897606934266054
 		}
 	],
 	"sid": 411087049602231
