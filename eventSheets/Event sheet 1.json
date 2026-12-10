@@ -360,9 +360,9 @@
 				{
 					"id": "set-y",
 					"objectClass": "SputnikWitch",
-					"sid": 504823014474771,
+					"sid": 822700406223753,
 					"parameters": {
-						"y": "lerp(SputnikWitch.Y, Player.Y + 80, 0.15)"
+						"y": "lerp(SputnikWitch.Y, Player.Y - 80, 0.15)"
 					}
 				},
 				{
@@ -379,6 +379,14 @@
 					"sid": 998650145850857,
 					"parameters": {
 						"y": "lerp(SputnikWitch.Y, Player.Y - 80, 0.15)"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "Enemy1",
+					"sid": 820819628369702,
+					"parameters": {
+						"frame-number": "(Enemy1.X < Player.X) ? 1 : 0"
 					}
 				}
 			],
@@ -1334,6 +1342,16 @@
 							"sid": 305985087674773,
 							"parameters": {
 								"variable": "GlobalCoins"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 997615129379279,
+							"disabled": true,
+							"parameters": {
+								"variable": "Initialize",
+								"value": "0"
 							}
 						}
 					],

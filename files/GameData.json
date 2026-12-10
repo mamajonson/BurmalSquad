@@ -127,7 +127,7 @@
     {
       "id": "zaika",
       "name": "Зайка",
-      "price": 10,
+      "price": 4,
       "iconFrame": 1,
       "behavior": "support",
       "levels": [
@@ -143,21 +143,21 @@
     {
       "id": "apple",
       "name": "Томат",
-      "price": 15,
+      "price": 3,
       "iconFrame": 2,
       "behavior": "area_attack"
     },
     {
       "id": "witch",
       "name": "Ведьма",
-      "price": 12,
+      "price": 3,
       "iconFrame": 3,
       "behavior": "area_attack"
     },
     {
       "id": "ship",
       "name": "Шипастик",
-      "price": 12,
+      "price": 2,
       "iconFrame": 4,
       "behavior": "area_attack"
     }
@@ -166,70 +166,70 @@
     {
       "id": "LifeApple",
       "name": "Живое яблоко",
-      "price": 30,
+      "price": 7,
       "effect": "max_hp",
       "value": 20
     },
     {
       "id": "LuckyDice",
       "name": "Счастливая кость",
-      "price": 40,
+      "price": 8,
       "effect": "luck",
       "value": 10
     },
     {
       "id": "FishTotem",
       "name": "Рыбий тотем",
-      "price": 35,
+      "price": 9,
       "effect": "coins",
       "value": 15
     },
     {
       "id": "NatureHeart",
       "name": "Сердце природы",
-      "price": 50,
+      "price": 10,
       "effect": "heal",
       "value": 30
     },
     {
       "id": "ForbiddenBook",
       "name": "Запретная книга",
-      "price": 60,
+      "price": 11,
       "effect": "damage",
       "value": 15
     },
     {
       "id": "BeastJaw",
       "name": "Челюсть зверя",
-      "price": 45,
+      "price": 12,
       "effect": "damage",
       "value": 10
     },
     {
       "id": "PhoenixWing",
       "name": "Крыло феникса",
-      "price": 70,
+      "price": 15,
       "effect": "revive",
       "value": 1
     },
     {
       "id": "ThornOrb",
       "name": "Шипастая сфера",
-      "price": 55,
+      "price": 16,
       "effect": "defense",
       "value": 10
     },
     {
       "id": "EnergyCapsule",
       "name": "Энергокапсула",
-      "price": 40,
+      "price": 17,
       "effect": "attack_speed",
       "value": 10
     },
     {
       "id": "SteelFeather",
       "name": "Стальное перо",
-      "price": 50,
+      "price": 19,
       "effect": "move_speed",
       "value": 15
     }
