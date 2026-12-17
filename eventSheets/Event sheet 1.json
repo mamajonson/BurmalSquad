@@ -52,6 +52,16 @@
 			"sid": 808534179757589
 		},
 		{
+			"eventType": "variable",
+			"name": "IsPaused",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 586050441129118
+		},
+		{
 			"eventType": "block",
 			"conditions": [
 				{
@@ -206,6 +216,14 @@
 					"id": "set-visible",
 					"objectClass": "LossMenu",
 					"sid": 722060816762950,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "PauseBg",
+					"sid": 485197759540299,
 					"parameters": {
 						"visibility": "invisible"
 					}
@@ -833,15 +851,6 @@
 					"id": "destroy",
 					"objectClass": "bullet",
 					"sid": 283402666016129
-				},
-				{
-					"id": "add-to-instvar",
-					"objectClass": "Player",
-					"sid": 890123554554691,
-					"parameters": {
-						"instance-variable": "KilledEnemies",
-						"value": "1"
-					}
 				}
 			],
 			"sid": 382513007874459
@@ -872,15 +881,6 @@
 					"id": "destroy",
 					"objectClass": "sputnikBullet",
 					"sid": 946084282193688
-				},
-				{
-					"id": "add-to-instvar",
-					"objectClass": "Player",
-					"sid": 652595813727441,
-					"parameters": {
-						"instance-variable": "KilledEnemies",
-						"value": "1"
-					}
 				}
 			],
 			"sid": 655976538577188
@@ -911,15 +911,6 @@
 					"id": "destroy",
 					"objectClass": "sputnikBullet2",
 					"sid": 322842945444918
-				},
-				{
-					"id": "add-to-instvar",
-					"objectClass": "Player",
-					"sid": 380787761748603,
-					"parameters": {
-						"instance-variable": "KilledEnemies",
-						"value": "1"
-					}
 				}
 			],
 			"sid": 816898267287406
@@ -1035,10 +1026,10 @@
 				{
 					"id": "compare-instance-variable",
 					"objectClass": "Enemy1",
-					"sid": 401715496150924,
+					"sid": 257124761527733,
 					"parameters": {
 						"instance-variable": "HP",
-						"comparison": 0,
+						"comparison": 3,
 						"value": "0"
 					}
 				},
@@ -1065,6 +1056,15 @@
 						"y": "Enemy1.Y",
 						"create-hierarchy": false,
 						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "add-to-instvar",
+					"objectClass": "Player",
+					"sid": 706201069688421,
+					"parameters": {
+						"instance-variable": "KilledEnemies",
+						"value": "1"
 					}
 				}
 			],
@@ -2224,6 +2224,116 @@
 				}
 			],
 			"sid": 374815832935208
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 516429413587103,
+					"parameters": {
+						"key": 27
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 179593309535391,
+					"parameters": {
+						"variable": "IsPaused",
+						"value": "1 - IsPaused"
+					}
+				},
+				{
+					"id": "set-time-scale",
+					"objectClass": "System",
+					"sid": 928075472367740,
+					"parameters": {
+						"time-scale": "1 - IsPaused"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "PauseBg",
+					"sid": 162306733121416,
+					"parameters": {
+						"visibility": "toggle"
+					}
+				}
+			],
+			"sid": 774001484094176
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 452269688708975,
+					"parameters": {
+						"key": 27
+					}
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 481707756506221,
+					"parameters": {
+						"variable": "IsPaused",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"type": "script",
+					"language": "javascript",
+					"script": [
+						"const runData = runtime.objects.RunData.getFirstInstance();",
+						"const gameData = runtime.objects.GameData.getFirstInstance();",
+						"",
+						"const data = runData.getDataMap();",
+						"const relics = gameData.getJsonDataCopy().relics;",
+						"",
+						"// Получаем все 10 иконок",
+						"const icons = runtime.objects.PauseRelicIcon",
+						"    .getAllInstances()",
+						"    .sort((a, b) => a.y - b.y || a.x - b.x);",
+						"",
+						"// Скрываем все иконки",
+						"for (const icon of icons) {",
+						"    icon.isVisible = false;",
+						"}",
+						"",
+						"// Находим купленные реликвии",
+						"const purchased = relics.filter(relic =>",
+						"    Number(data.get(relic.id) || 0) > 0",
+						");",
+						"",
+						"// Проверяем количество иконок",
+						"if (icons.length < purchased.length) {",
+						"    console.error(\"Недостаточно PauseRelicIcon!\");",
+						"} else {",
+						"",
+						"    for (let i = 0; i < purchased.length; i++) {",
+						"",
+						"        const relic = purchased[i];",
+						"",
+						"        // Кадр соответствует позиции реликвии в GameData",
+						"        const frame = relics.indexOf(relic);",
+						"",
+						"        icons[i].animationFrame = frame;",
+						"        icons[i].isVisible = true;",
+						"    }",
+						"}"
+					]
+				}
+			],
+			"sid": 427088376553105
 		}
 	],
 	"sid": 411087049602231

@@ -1,6 +1,6 @@
 {
 	"projectFormatVersion": 1,
-	"savedWithRelease": 50604,
+	"savedWithRelease": 51500,
 	"name": "Burmal Squad",
 	"runtime": "c3",
 	"useWorker": "auto",
@@ -16,14 +16,14 @@
 		{
 			"type": "plugin",
 			"id": "Button",
-			"name": "Button",
+			"name": "Кнопка",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "Dictionary",
-			"name": "Dictionary",
+			"name": "Словарь",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -37,77 +37,77 @@
 		{
 			"type": "plugin",
 			"id": "Keyboard",
-			"name": "Keyboard",
+			"name": "Клавиатура",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "Mouse",
-			"name": "Mouse",
+			"name": "Мышь",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "NinePatch",
-			"name": "9-patch",
+			"name": "9-патч",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "Sprite",
-			"name": "Sprite",
+			"name": "Спрайт",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "Text",
-			"name": "Text",
+			"name": "Текст",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "plugin",
 			"id": "Touch",
-			"name": "Touch",
+			"name": "Тач",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "behavior",
 			"id": "Bullet",
-			"name": "Bullet",
+			"name": "Пуля",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "behavior",
 			"id": "EightDir",
-			"name": "8 Direction",
+			"name": "8 Направлений",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "behavior",
 			"id": "Fade",
-			"name": "Fade",
+			"name": "Угасание",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "behavior",
 			"id": "scrollto",
-			"name": "Scroll To",
+			"name": "Следить за",
 			"author": "Scirra",
 			"bundled": false
 		},
 		{
 			"type": "behavior",
 			"id": "solid",
-			"name": "Solid",
+			"name": "Твёрдый",
 			"author": "Scirra",
 			"bundled": false
 		}
@@ -179,7 +179,9 @@
 			"SputnikWitch",
 			"SputnikShip",
 			"sputnikBullet2",
-			"sputnikBullet3"
+			"sputnikBullet3",
+			"PauseBg",
+			"PauseRelicIcon"
 		],
 		"subfolders": []
 	},
@@ -345,6 +347,7 @@
 		"authorEmail": "",
 		"authorWebsite": "",
 		"appId": "",
+		"androidAppCategory": "game",
 		"saveLLMContextFile": true,
 		"pixelRounding": false,
 		"fov": 0.7853981633974483,
@@ -387,6 +390,7 @@
 		"loaderStyle": "splash",
 		"preloadSounds": true,
 		"uidAllocationMode": "increment",
+		"collisionsMode": "2d",
 		"zAxisScale": "regular",
 		"cordovaiOSScheme": "app",
 		"cordovaAndroidScheme": "https",
