@@ -74,10 +74,10 @@
 				{
 					"id": "play",
 					"objectClass": "Audio",
-					"sid": 492069503674323,
+					"sid": 739501364972753,
 					"parameters": {
 						"audio-file": {
-							"path": "05. The Forgotten (Secret Room)"
+							"path": "Burmal_Squad_Menu"
 						},
 						"loop": "not-looping",
 						"volume": "RunData.Get(\"MusicOff\") = 1 ? -100 : 0",
@@ -166,123 +166,120 @@
 						"click-type": "clicked",
 						"object-clicked": "StartBtn"
 					}
+				},
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 562906158898519,
+					"parameters": {
+						"first-value": "StartBtn.CanGo",
+						"comparison": 0,
+						"second-value": "2"
+					}
+				},
+				{
+					"id": "is-visible",
+					"objectClass": "PauseBg",
+					"sid": 910000000000009,
+					"isInverted": true
 				}
 			],
-			"actions": [],
-			"sid": 400647527748481,
-			"children": [
+			"actions": [
 				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "compare-two-values",
-							"objectClass": "System",
-							"sid": 562906158898519,
-							"parameters": {
-								"first-value": "StartBtn.CanGo",
-								"comparison": 0,
-								"second-value": "2"
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "set-animation",
-							"objectClass": "StartBtn",
-							"sid": 598565728978532,
-							"parameters": {
-								"animation": "\"Click\"",
-								"from": "beginning"
-							}
-						},
-						{
-							"id": "start-fade",
-							"objectClass": "BlackScreen",
-							"sid": 991763491339274,
-							"behaviorType": "Fade"
-						},
-						{
-							"id": "set-visible",
-							"objectClass": "BlackScreen",
-							"sid": 504948911769976,
-							"parameters": {
-								"visibility": "visible"
-							}
-						},
-						{
-							"id": "wait",
-							"objectClass": "System",
-							"sid": 356060246935512,
-							"parameters": {
-								"seconds": "2",
-								"use-timescale": true
-							}
-						},
-						{
-							"type": "script",
-							"language": "javascript",
-							"script": [
-								"const runData = runtime.objects.RunData.getFirstInstance();",
-								"const data = runData.getDataMap();",
-								"",
-								"const relicIds = [",
-								"    \"LifeApple\",",
-								"    \"LuckyDice\",",
-								"    \"FishTotem\",",
-								"    \"NatureHeart\",",
-								"    \"ForbiddenBook\",",
-								"    \"BeastJaw\",",
-								"    \"PhoenixWing\",",
-								"    \"ThornOrb\",",
-								"    \"EnergyCapsule\",",
-								"    \"SteelFeather\"",
-								"];",
-								"",
-								"for (const id of relicIds) {",
-								"    data.set(id, 0);",
-								"}",
-								"",
-								"data.set(\"KilledEnemies\", 0);",
-								"data.set(\"TotalCoinsEarned\", 0);",
-								"",
-								"// Полный сброс забега",
-								"{",
-								"    const relics = [\"LifeApple\",\"LuckyDice\",\"FishTotem\",\"NatureHeart\",\"ForbiddenBook\",\"BeastJaw\",\"PhoenixWing\",\"ThornOrb\",\"EnergyCapsule\",\"SteelFeather\"];",
-								"    const companions = [\"zhuzhik\",\"zaika\",\"apple\",\"witch\",\"ship\"];",
-								"    for (const key of [...relics, ...companions]) data.set(key, 0);",
-								"    for (const key of companions) data.set(\"companionCooldown_\" + key, 0);",
-								"    for (const key of [\"KilledEnemies\",\"TotalCoinsEarned\",\"phoenixUsed\",\"fishHalfCoin\"]) data.set(key, 0);",
-								"    runtime.globalVars.CurrentWave = 0;",
-								"    runtime.globalVars.GlobalCoins = 0;",
-								"    runtime.globalVars.GameTimer = 0;",
-								"}",
-								"",
-								"console.log(\"Relics reset for new run\");"
-							]
-						},
-						{
-							"id": "go-to-layout",
-							"objectClass": "System",
-							"sid": 544980037562192,
-							"parameters": {
-								"layout": "Arena"
-							}
-						},
-						{
-							"id": "fade-volume",
-							"objectClass": "Audio",
-							"sid": 302504565686323,
-							"parameters": {
-								"tag": "\"menu\"",
-								"db": "-100",
-								"duration": "2",
-								"ending": "stop"
-							}
-						}
-					],
-					"sid": 102524641894819
+					"id": "set-animation",
+					"objectClass": "StartBtn",
+					"sid": 598565728978532,
+					"parameters": {
+						"animation": "\"Click\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "start-fade",
+					"objectClass": "BlackScreen",
+					"sid": 991763491339274,
+					"behaviorType": "Fade"
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "BlackScreen",
+					"sid": 504948911769976,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 356060246935512,
+					"parameters": {
+						"seconds": "2",
+						"use-timescale": true
+					}
+				},
+				{
+					"type": "script",
+					"language": "javascript",
+					"script": [
+						"const runData = runtime.objects.RunData.getFirstInstance();",
+						"const data = runData.getDataMap();",
+						"",
+						"const relicIds = [",
+						"    \"LifeApple\",",
+						"    \"LuckyDice\",",
+						"    \"FishTotem\",",
+						"    \"NatureHeart\",",
+						"    \"ForbiddenBook\",",
+						"    \"BeastJaw\",",
+						"    \"PhoenixWing\",",
+						"    \"ThornOrb\",",
+						"    \"EnergyCapsule\",",
+						"    \"SteelFeather\"",
+						"];",
+						"",
+						"for (const id of relicIds) {",
+						"    data.set(id, 0);",
+						"}",
+						"",
+						"data.set(\"KilledEnemies\", 0);",
+						"data.set(\"TotalCoinsEarned\", 0);",
+						"",
+						"// Полный сброс забега",
+						"{",
+						"    const relics = [\"LifeApple\",\"LuckyDice\",\"FishTotem\",\"NatureHeart\",\"ForbiddenBook\",\"BeastJaw\",\"PhoenixWing\",\"ThornOrb\",\"EnergyCapsule\",\"SteelFeather\"];",
+						"    const companions = [\"zhuzhik\",\"zaika\",\"apple\",\"witch\",\"ship\"];",
+						"    for (const key of [...relics, ...companions]) data.set(key, 0);",
+						"    for (const key of companions) data.set(\"companionCooldown_\" + key, 0);",
+						"    for (const key of [\"KilledEnemies\",\"TotalCoinsEarned\",\"phoenixUsed\",\"fishHalfCoin\"]) data.set(key, 0);",
+						"    runtime.globalVars.CurrentWave = 0;",
+						"    runtime.globalVars.GlobalCoins = 0;",
+						"    runtime.globalVars.GameTimer = 0;",
+						"}",
+						"",
+						"console.log(\"Relics reset for new run\");"
+					]
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 544980037562192,
+					"parameters": {
+						"layout": "Arena"
+					}
+				},
+				{
+					"id": "fade-volume",
+					"objectClass": "Audio",
+					"sid": 302504565686323,
+					"parameters": {
+						"tag": "\"menu\"",
+						"db": "-100",
+						"duration": "2",
+						"ending": "stop"
+					}
 				}
-			]
+			],
+			"sid": 400647527748481
 		},
 		{
 			"eventType": "block",
@@ -360,6 +357,123 @@
 				}
 			],
 			"sid": 712396001989223
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 910000000000010
+				}
+			],
+			"actions": [
+				{
+					"type": "script",
+					"language": "javascript",
+					"script": [
+						"// Главное меню: окно настроек (как пауза в игре) и кнопка выхода",
+						"{",
+						"    const get = name => runtime.objects[name].getFirstInstance();",
+						"    const pause = get(\"PauseBg\");",
+						"    const open = pause.isVisible;",
+						"    const tab = pause.animationFrame;",
+						"    const data = get(\"RunData\").getDataMap();",
+						"",
+						"    pause.stopAnimation();",
+						"",
+						"    for (const button of runtime.objects.PauseTabButton.getAllInstances()) {",
+						"        const id = button.instVars.TabID;",
+						"        button.isVisible = open;",
+						"        button.stopAnimation();",
+						"        button.animationFrame = id * 2 + (id === tab ? 1 : 0);",
+						"    }",
+						"",
+						"    get(\"BackButton\").isVisible = open;",
+						"",
+						"    for (const name of [\"ParamsHpText\", \"ParamsCoinsText\", \"ParamsIntervalText\"]) {",
+						"        get(name).isVisible = open && tab === 0;",
+						"    }",
+						"",
+						"    for (const [name, key] of [[\"MusicToggleBtn\", \"MusicOff\"], [\"SoundToggleBtn\", \"SoundOff\"]]) {",
+						"        const toggle = get(name);",
+						"        toggle.isVisible = open && tab === 1;",
+						"        toggle.stopAnimation();",
+						"        toggle.animationFrame = data.get(key) ? 1 : 0;",
+						"    }",
+						"",
+						"    // Передаём переключение музыки действию Audio, которое идёт следом",
+						"    data.set(\"MenuMusicApply\", data.get(\"MenuMusicChanged\") ? 1 : 0);",
+						"    data.set(\"MenuMusicChanged\", 0);",
+						"",
+						"    // Обработчики подключаются один раз за запуск игры",
+						"    if (!globalThis.menuReady) {",
+						"        globalThis.menuReady = true;",
+						"",
+						"        runtime.addEventListener(\"pointerdown\", e => {",
+						"            if (e.button !== 0 || runtime.layout.name !== \"Main Menu\") return;",
+						"",
+						"            const hit = instance => {",
+						"                if (!instance || !instance.isVisible) return false;",
+						"                const [x, y] = instance.layer.cssPxToLayer(e.clientX, e.clientY);",
+						"                const box = instance.getBoundingBox();",
+						"                return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;",
+						"            };",
+						"",
+						"            const panel = get(\"PauseBg\");",
+						"",
+						"            if (panel.isVisible) {",
+						"                const settings = get(\"RunData\").getDataMap();",
+						"                const tabButton = runtime.objects.PauseTabButton.getAllInstances().find(hit);",
+						"",
+						"                if (tabButton) {",
+						"                    panel.animationFrame = tabButton.instVars.TabID;",
+						"                } else if (hit(get(\"BackButton\"))) {",
+						"                    panel.isVisible = false;",
+						"                } else if (hit(get(\"MusicToggleBtn\"))) {",
+						"                    settings.set(\"MusicOff\", settings.get(\"MusicOff\") ? 0 : 1);",
+						"                    settings.set(\"MenuMusicChanged\", 1);",
+						"                } else if (hit(get(\"SoundToggleBtn\"))) {",
+						"                    settings.set(\"SoundOff\", settings.get(\"SoundOff\") ? 0 : 1);",
+						"                }",
+						"                return;",
+						"            }",
+						"",
+						"            // Во время запуска игры кнопки меню не реагируют",
+						"            const black = get(\"BlackScreen\");",
+						"            if (black && black.isVisible) return;",
+						"",
+						"            if (hit(get(\"SettingsBtn\"))) {",
+						"                panel.animationFrame = 0;",
+						"                panel.isVisible = true;",
+						"            } else if (hit(get(\"ExitBtn\"))) {",
+						"                // Закрывает экспортированную игру; обычную вкладку браузер закрыть не даёт",
+						"                if (typeof window !== \"undefined\") window.close();",
+						"            }",
+						"        });",
+						"",
+						"        runtime.addEventListener(\"keydown\", e => {",
+						"            if (e.key === \"Escape\" && runtime.layout.name === \"Main Menu\") {",
+						"                get(\"PauseBg\").isVisible = false;",
+						"            }",
+						"        });",
+						"    }",
+						"}"
+					]
+				},
+				{
+					"id": "fade-volume",
+					"objectClass": "Audio",
+					"sid": 910000000000011,
+					"parameters": {
+						"tag": "RunData.Get(\"MenuMusicApply\") = 1 ? \"menu\" : \"none\"",
+						"db": "RunData.Get(\"MusicOff\") = 1 ? -100 : 0",
+						"duration": "0.1",
+						"ending": "keep-playing"
+					}
+				}
+			],
+			"sid": 910000000000012
 		}
 	],
 	"sid": 941710272311924

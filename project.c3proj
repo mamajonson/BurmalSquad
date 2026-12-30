@@ -16,7 +16,7 @@
 		{
 			"type": "plugin",
 			"id": "Audio",
-			"name": "Audio",
+			"name": "Аудио",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -283,6 +283,14 @@
 					"name": "Burmal_Squad_Battle (1).webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 197367438068572,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Burmal_Squad_Menu.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 267058114527220,
 					"file-info": {
 						"purpose": "none"
 					}
